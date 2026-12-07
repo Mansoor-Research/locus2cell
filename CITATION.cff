@@ -8,6 +8,15 @@ authors:
   - given-names: "Dongqing"
     family-names: "Wei"
 version: 1.0.0
+date-released: 2026-12-07
+doi: 10.5281/zenodo.24930107
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24930107
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.24930108
+    description: "Version 1.0.0"
 repository-code: "https://github.com/Mansoor-Research/locus2cell"
 license: MIT
 keywords:

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Locus2Cell, please cite the software and the accompanying article (to be added on publication)."
+title: "Locus2Cell (L2C): locus-to-cell-type assignment"
+type: software
+authors:
+  - given-names: "Syed Mansoor"
+    family-names: "Jan"
+  - given-names: "Dongqing"
+    family-names: "Wei"
+version: 1.0.0
+repository-code: "https://github.com/Mansoor-Research/locus2cell"
+license: MIT
+keywords:
+  - GWAS
+  - fine-mapping
+  - single-nucleus ATAC
+  - eQTL colocalisation
+  - cell type
+  - brain

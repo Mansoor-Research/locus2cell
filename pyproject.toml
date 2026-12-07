@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locus2cell"
+version = "1.0.0"
+description = "Locus2Cell (L2C): per-locus cell-type assignment of GWAS risk loci from cell-type open chromatin and eQTL colocalisation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "pyarrow>=12",
+    "pyyaml>=6",
+]
+
+[project.urls]
+Homepage = "https://github.com/Mansoor-Research/locus2cell"
+Issues = "https://github.com/Mansoor-Research/locus2cell/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+l2c = "locus2cell.cli:main"
+locus2cell = "locus2cell.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+locus2cell = ["default_config.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

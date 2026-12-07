@@ -1,0 +1,89 @@
+# Locus2Cell default settings: the values used in the study. Copy this file and edit it for another data set.
+
+# Cell types, in a fixed order. Ties for the largest share are resolved by this order.
+cell_types:
+  - Astrocytes
+  - Endothelial
+  - Excitatory_Neurons
+  - Inhibitory_Neurons
+  - Microglia
+  - Oligodendrocytes
+  - Pericytes
+
+# Groups summed into one statistic (for example neurons).
+groups:
+  Neurons: [Excitatory_Neurons, Inhibitory_Neurons]
+
+# Names of the cell types in the colocalisation table, mapped to the names above.
+coloc_cell_types:
+  Astrocytes: Astrocytes
+  Endothelial.cells: Endothelial
+  Excitatory.neurons: Excitatory_Neurons
+  Inhibitory.neurons: Inhibitory_Neurons
+  Microglia: Microglia
+  Oligodendrocytes: Oligodendrocytes
+  Pericytes: Pericytes
+
+# Assignment
+pph4_threshold: 0.5        # E counts only when the largest PP.H4 is at least this value
+specific_share: 0.5        # top share at least this value: "specific"; below: "shared"
+
+# Regions left out of the primary loci (GRCh38): a locus is left out when its window overlaps the region. Used only when
+# the loci table has no mhc or apoe_region column. The matched null also excludes anchors inside these regions.
+excluded_regions:
+  mhc: {chr: 6, start: 25000000, end: 34000000}
+  apoe_region: {chr: 19, start: 44400000, end: 46500000}
+
+seed: 42
+
+compare:                   # between-trait permutation test
+  permutations: 10000
+  bootstrap: 1000
+
+matched_null:              # locus-level matched null
+  draws: 1000
+  max_tries: 10000
+  tss_distance_edges: [0, 1000, 2000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000005]
+  open_share_edges: [0.0, 0.25, 0.5, 0.75]
+  lead_exclusion_bp: 1000000
+  statistics:
+    Microglia: [Microglia]
+    Neurons: [Excitatory_Neurons, Inhibitory_Neurons]
+
+replicate:
+  # Assigned type -> cell type of the external interval set (for example Nott 2019 H3K27ac)
+  interval_types:
+    Microglia: Microglia
+    Excitatory_Neurons: Neurons
+    Inhibitory_Neurons: Neurons
+    Oligodendrocytes: Oligodendrocytes
+    Astrocytes: Astrocytes
+  interval_permutations: 1000
+  # Types shared with an external snATAC data set (for example Morabito 2021)
+  snatac_types: [Microglia, Astrocytes, Oligodendrocytes, Excitatory_Neurons, Inhibitory_Neurons]
+  kappa_permutations: 10000
+
+bootstrap:                 # donor bootstrap of the assignment (stability)
+  replicates: 200
+  cpm_min: 2
+  detection_min: 0.25
+  # Assigned type -> label of the peak caller's summit cell type in the peak table (null: no summit call)
+  summit_labels:
+    Astrocytes: Astro
+    Endothelial: Endo
+    Excitatory_Neurons: Exc
+    Inhibitory_Neurons: Inh
+    Microglia: Micro
+    Oligodendrocytes: Oligo
+    Pericytes: null
+  stable_at: 0.8
+
+# Optional: a suggested experimental model per assigned type, shown by `l2c tables`
+cell_models:
+  Microglia: iPSC-derived microglia
+  Excitatory_Neurons: iPSC-derived glutamatergic neurons
+  Inhibitory_Neurons: iPSC-derived GABAergic neurons
+  Astrocytes: iPSC-derived astrocytes
+  Oligodendrocytes: iPSC-derived oligodendrocytes
+  Endothelial: brain microvascular endothelial cells
+  Pericytes: brain pericytes

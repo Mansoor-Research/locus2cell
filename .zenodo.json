@@ -1,0 +1,11 @@
+{
+  "title": "Locus2Cell (L2C): locus-to-cell-type assignment",
+  "upload_type": "software",
+  "description": "Locus2Cell assigns GWAS loci to cell types from fine-mapped credible sets, cell-type open chromatin and cell-type eQTL colocalisation, and provides the between-trait comparison, matched null, replication and per-locus tables used in the accompanying study.",
+  "creators": [
+    {"name": "Jan, Syed Mansoor"},
+    {"name": "Wei, Dongqing"}
+  ],
+  "license": "MIT",
+  "keywords": ["GWAS", "fine-mapping", "single-nucleus ATAC", "eQTL colocalisation", "cell type", "brain"]
+}

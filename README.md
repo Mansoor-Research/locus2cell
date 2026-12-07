@@ -135,7 +135,8 @@ Software: Jan SM, Wei D. Locus2Cell (L2C): locus-to-cell-type assignment. Zenodo
 https://doi.org/10.5281/zenodo.24930107 (all versions; version 1.0.0: https://doi.org/10.5281/zenodo.24930108).
 
 The accompanying article will be added on publication. `CITATION.cff` gives the software citation; the study's
-supplementary data are deposited separately on Zenodo (DOI to be added).
+supplementary data are deposited separately on Zenodo (https://doi.org/10.5281/zenodo.24934798; the files are
+available on the article's publication).
 
 ## Licence
 
